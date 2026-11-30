@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Login | DehadiQ{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block navbar %}
+<header class="navbar">
+    <a href="{{ url_for('index') }}" class="logo">Dehadi<span>Q</span></a>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('register') }}" class="nav-button">Create Account</a>
+    </nav>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="auth-container">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">🔐</div>
+            <h1>Welcome Back</h1>
+            <p>Login to your DehadiQ account</p>
+        </div>
+
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <div class="form-group">
+                <label for="identifier">Email or Phone Number</label>
+                <input type="text" id="identifier" name="identifier"
+                       value="{{ identifier }}"
+                       placeholder="Email or 03XX-XXXXXXX"
+                       autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn primary-btn full-btn">Login</button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </p>
+        </div>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="footer">
+    <p>© 2026 DehadiQ</p>
+</footer>
+{% endblock %}

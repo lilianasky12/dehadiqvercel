@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | DehadiQ{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block navbar %}
+<header class="navbar">
+    <a href="{{ url_for('index') }}" class="logo">Dehadi<span>Q</span></a>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="auth-container">
+    <div class="auth-card register-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">👤</div>
+            <h1>Create Account</h1>
+            <p>Join DehadiQ today</p>
+        </div>
+
+        {% if errors %}
+        <div class="alert alert-error">
+            <strong>Please fix the following:</strong>
+            <ul>
+                {% for error in errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form action="{{ url_for('register') }}" method="POST" novalidate>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" maxlength="100"
+                       value="{{ form.get('name', '') }}"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" maxlength="150"
+                       value="{{ form.get('email', '') }}"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <!-- CNIC -->
+            <div class="form-group">
+                <label for="cnic">CNIC Number</label>
+                <input type="text" id="cnic" name="cnic" inputmode="numeric" maxlength="15"
+                       value="{{ form.get('cnic', '') }}"
+                       placeholder="12345-1234567-1" autocomplete="off" required>
+                <p class="field-hint">13 digits. Each CNIC can be used for one account only.</p>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" name="phone" maxlength="20"
+                       value="{{ form.get('phone', '') }}"
+                       placeholder="0300-1234567" autocomplete="tel" required>
+                <p class="field-hint">We will send a 6-digit code to this number to verify it.</p>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" minlength="8" maxlength="128"
+                       placeholder="Create a password" autocomplete="new-password" required>
+                <p class="field-hint">At least 8 characters.</p>
+            </div>
+
+            <!-- Role -->
+            <div class="form-group">
+                <label for="role">Select Role</label>
+                <select id="role" name="role" required>
+                    <option value="">Select your role</option>
+                    <option value="labor" {% if form.get('role') == 'labor' %}selected{% endif %}>Labor</option>
+                    <option value="admin" {% if form.get('role') in ('admin', 'employee') %}selected{% endif %}>Admin / Employee</option>
+                </select>
+            </div>
+
+            <!-- Skill + experience (labor only) -->
+            <div class="form-group" id="skillGroup" data-labor-only>
+                <label for="skill">Your Skill</label>
+                <select id="skill" name="skill" required>
+                    <option value="">Select your skill</option>
+                    {% for skill in skills %}
+                    <option value="{{ skill }}" {% if form.get('skill') == skill %}selected{% endif %}>{{ skill }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group" data-labor-only>
+                <label for="experience_years">Years of Experience</label>
+                <input type="number" id="experience_years" name="experience_years"
+                       min="0" max="60" value="{{ form.get('experience_years', '') }}"
+                       placeholder="0">
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label for="locationBtn">Your Location</label>
+
+                <button type="button" id="locationBtn" class="btn outline-btn full-btn">
+                    📍 Detect My Location
+                </button>
+
+                <p id="locationStatus" class="field-hint">
+                    Click the button to detect your location.
+                </p>
+
+                <div id="locationMap"
+                     style="width:100%; height:300px; margin-top:15px; border-radius:12px; overflow:hidden; display:none;">
+                </div>
+
+                <input type="hidden" id="latitude" name="latitude" value="{{ form.get('latitude', '') }}">
+                <input type="hidden" id="longitude" name="longitude" value="{{ form.get('longitude', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="area">Area / City</label>
+                <input type="text" id="area" name="area" maxlength="150"
+                       value="{{ form.get('area', '') }}"
+                       placeholder="e.g. Gulberg, Lahore" required>
+                <p class="field-hint">Filled in automatically when your location is detected. You can edit it.</p>
+            </div>
+
+            <!-- Register -->
+            <button type="submit" class="btn primary-btn full-btn">Create Account</button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account?
+                <a href="{{ url_for('login') }}">Login</a>
+            </p>
+        </div>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="footer">
+    <p>© 2026 DehadiQ</p>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

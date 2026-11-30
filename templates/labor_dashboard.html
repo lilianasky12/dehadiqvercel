@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Labor Dashboard | DehadiQ{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block navbar %}
+<header class="dashboard-navbar">
+    <a href="{{ url_for('labor_dashboard') }}" class="logo">Dehadi<span>Q</span></a>
+
+    <div class="user-menu">
+        <span>👷 {{ user["name"] }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+        <div>
+            <span class="dashboard-label">LABOR DASHBOARD</span>
+            <h1>Welcome, {{ user["name"] }} 👋</h1>
+            <p>Find suitable daily work opportunities and manage your work profile.</p>
+        </div>
+    </section>
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🔎</div>
+            <div>
+                <span>Available Jobs</span>
+                <strong>0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div>
+                <span>Applications</span>
+                <strong>0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div>
+                <span>Completed Work</span>
+                <strong>0</strong>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-main-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="small-label">WORK OPPORTUNITIES</span>
+                    <h2>Find Work</h2>
+                </div>
+                <span class="coming-soon">Coming Soon</span>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <h3>No work opportunities yet</h3>
+                <p>Available daily-wage jobs will appear here.</p>
+                <button class="btn primary-btn" disabled>Browse Jobs</button>
+            </div>
+
+        </div>
+
+        <div class="dashboard-side-card">
+
+            <span class="small-label">YOUR PROFILE</span>
+            <h2>Labor Profile</h2>
+
+            <ul class="profile-list">
+                <li><span>Skill</span><span>{{ user["skill"] }}</span></li>
+                <li><span>Experience</span><span>{{ user["experience_years"] }} year(s)</span></li>
+                <li><span>Area</span><span>{{ user["area"] }}</span></li>
+                <li><span>Phone</span><span>{{ phone }} <span class="verified">✓ Verified</span></span></li>
+                <li><span>CNIC</span><span>{{ cnic }}</span></li>
+            </ul>
+
+            <button class="btn outline-btn full-btn" disabled>Complete Profile</button>
+
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

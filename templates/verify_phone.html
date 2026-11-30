@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Phone | DehadiQ{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block navbar %}
+<header class="navbar">
+    <a href="{{ url_for('index') }}" class="logo">Dehadi<span>Q</span></a>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="auth-container">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">📱</div>
+            <h1>Verify Your Phone</h1>
+            <p>Enter the 6-digit code sent to <strong>{{ phone }}</strong></p>
+        </div>
+
+        <form action="{{ url_for('verify_phone') }}" method="POST">
+
+            <div class="form-group">
+                <label for="otp">Verification Code</label>
+                <input type="text" id="otp" name="otp" class="otp-input"
+                       inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+                       autocomplete="one-time-code" placeholder="••••••"
+                       autofocus required>
+                <p class="field-hint">The code is valid for 5 minutes.</p>
+            </div>
+
+            <button type="submit" class="btn primary-btn full-btn">Verify</button>
+
+        </form>
+
+        <form action="{{ url_for('resend_otp') }}" method="POST" class="inline-form">
+            <button type="submit" class="btn outline-btn full-btn">Send a new code</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Wrong number or email?
+                <a href="{{ url_for('register') }}">Register again</a>
+            </p>
+        </div>
+
+    </div>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="footer">
+    <p>© 2026 DehadiQ</p>
+</footer>
+{% endblock %}

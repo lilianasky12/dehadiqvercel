@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}DehadiQ | Find Work. Find Workers.{% endblock %}
+
+{% block navbar %}
+<header class="navbar">
+
+    <a href="{{ url_for('index') }}" class="logo">
+        Dehadi<span>Q</span>
+    </a>
+
+    <nav>
+        <a href="{{ url_for('index') }}" class="active">Home</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-button">Get Started</a>
+    </nav>
+
+</header>
+{% endblock %}
+
+{% block content %}
+<main>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                Daily Wage Work Platform
+            </div>
+
+            <h1>
+                Find Work.<br>
+                <span>Find Workers.</span>
+            </h1>
+
+            <p>
+                DehadiQ connects skilled daily-wage workers
+                with available work opportunities in a simple
+                and reliable way.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('register') }}" class="btn primary-btn">
+                    Get Started
+                </a>
+
+                <a href="{{ url_for('login') }}" class="btn outline-btn">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="hero-card-header">
+                <span class="status-dot"></span>
+                Work Opportunities
+            </div>
+
+            <div class="work-preview">
+
+                <div class="work-icon">🔧</div>
+
+                <div>
+                    <h3>Electrician Required</h3>
+                    <p>Today's work opportunity</p>
+                </div>
+
+            </div>
+
+            <div class="work-preview">
+
+                <div class="work-icon">🔨</div>
+
+                <div>
+                    <h3>Construction Worker</h3>
+                    <p>Daily wage opportunity</p>
+                </div>
+
+            </div>
+
+            <div class="work-preview">
+
+                <div class="work-icon">🚰</div>
+
+                <div>
+                    <h3>Plumber Required</h3>
+                    <p>Available work</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features -->
+
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <span>HOW IT WORKS</span>
+
+            <h2>
+                Simple. Fast. Reliable.
+            </h2>
+
+            <p>
+                DehadiQ makes it easier to connect workers
+                with suitable daily work.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-number">01</div>
+
+                <h3>Create Account</h3>
+
+                <p>
+                    Register as a Labor or Admin/Employee
+                    and create your account.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-number">02</div>
+
+                <h3>Find Opportunities</h3>
+
+                <p>
+                    Workers can view available work
+                    opportunities according to their skills.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-number">03</div>
+
+                <h3>Connect & Work</h3>
+
+                <p>
+                    Connect workers with suitable work
+                    and manage the work process.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Roles -->
+
+    <section class="roles-section">
+
+        <div class="role-card">
+
+            <div class="role-icon">👷</div>
+
+            <h3>For Labor</h3>
+
+            <p>
+                Create your profile, show your skills
+                and find suitable daily work.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Join as Labor →
+            </a>
+
+        </div>
+
+
+        <div class="role-card">
+
+            <div class="role-icon">🏢</div>
+
+            <h3>For Admin / Employee</h3>
+
+            <p>
+                Manage work opportunities and connect
+                suitable workers with available jobs.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Join as Admin →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="footer">
+
+    <p>
+        © 2026 DehadiQ. Daily Wage Work Platform.
+    </p>
+
+</footer>
+{% endblock %}
